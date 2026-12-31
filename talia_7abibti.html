@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>إلى تاليا</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0507;--wine:#4a0e1f;--red:#7c1128;--gold:#d4af6a;--rose:#e8a5b0;--text:#f6e9e6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at top,#3b0b19,var(--bg) 60%) fixed,var(--bg);color:var(--text);font:400 18px/2 Tajawal,sans-serif;overflow-x:hidden}
+body.locked{overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{z-index:0}#fx{z-index:40}
+[hidden]{display:none!important}
+h1,h2{font-family:'Aref Ruqaa',serif;color:var(--gold);line-height:1.7;text-shadow:0 0 24px #d4af6a44}
+h1{font-size:clamp(46px,12vw,84px)}
+h2{font-size:clamp(28px,7vw,44px);text-align:center;margin-bottom:28px}
+#intro{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(circle,#4a0e1f,#0c0507 75%);transition:opacity 1.4s,visibility 1.4s,transform 1.4s}
+#intro.gone{opacity:0;visibility:hidden;transform:scale(1.08)}
+#intro p{font:400 22px/2 Amiri,serif;max-width:420px;margin:12px 0 36px}
+.btn{font:700 19px Tajawal,sans-serif;color:var(--text);background:linear-gradient(135deg,var(--red),var(--wine));border:1px solid var(--gold);border-radius:50px;padding:14px 38px;cursor:pointer;box-shadow:0 0 30px #d4af6a33}
+.pulse{animation:pulse 2.2s infinite}
+@keyframes pulse{50%{transform:scale(1.05);box-shadow:0 0 45px #e8a5b077}}
+main{position:relative;z-index:1}
+section{max-width:860px;margin:0 auto;padding:80px 20px}
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1.1s,transform 1.1s}
+.rv.in{opacity:1;transform:none}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:26px}
+.pol{background:#f7efe6;color:#3a1520;padding:12px 12px 8px;width:min(250px,82vw);box-shadow:0 18px 40px #000a;text-align:center;rotate:-2.5deg;transition:rotate .5s,scale .5s,opacity 1.1s,transform 1.1s}
+.pol:nth-child(3n+2){width:min(310px,88vw);rotate:2deg}.pol:nth-child(3n){width:min(220px,74vw);rotate:-1deg}
+.pol:hover{rotate:0deg;scale:1.03;z-index:2}
+.pol img{display:block;width:100%;height:auto;cursor:zoom-in}
+.ph{aspect-ratio:4/5;border:1px dashed #7c112877;display:flex;align-items:center;justify-content:center;font:400 30px 'Aref Ruqaa';color:#7c1128}
+.cap{font:400 20px/1.8 'Aref Ruqaa',serif;min-height:36px;margin-top:6px}
+.date{font-size:13px;color:#8a5560;min-height:24px}
+.paper{font:400 22px/2.3 Amiri,serif;white-space:pre-wrap;background:linear-gradient(160deg,#2a0912cc,#14060acc);border:1px solid #d4af6a55;border-radius:18px;padding:32px 26px;position:relative}
+.ghost{visibility:hidden}
+.typed{position:absolute;inset:32px 26px}
+.warm .paper{border-color:#e8a5b099;box-shadow:0 0 80px #e8a5b033;font-size:23px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{min-height:170px;border:1px solid #d4af6a55;border-radius:18px;background:linear-gradient(145deg,#4a0e1fcc,#17060bcc);padding:22px;text-align:center;cursor:pointer;display:flex;flex-direction:column;justify-content:center;transition:transform .4s,box-shadow .4s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 30px #e8a5b033}
+.card b{font:700 25px/1.7 'Aref Ruqaa',serif;color:var(--rose)}
+.card span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s}
+.card span i{overflow:hidden;font:400 19px/2 Amiri,serif;font-style:normal}
+.card.open span,.editing .card span{grid-template-rows:1fr}
+.center{text-align:center}
+.text{font:400 22px/2.2 Amiri,serif;white-space:pre-wrap;text-align:center}
+#count{display:flex;justify-content:center;gap:12px;margin:30px 0}
+#count div{border:1px solid #d4af6a66;border-radius:14px;min-width:72px;padding:8px;background:#14060acc;font-size:13px}
+#count b{display:block;font-size:30px;color:var(--gold);font-variant-numeric:tabular-nums}
+.modal{position:fixed;inset:0;z-index:35;background:#0c0507f2;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:24px;overflow:auto;animation:fade 1s}
+@keyframes fade{from{opacity:0}}
+.modal .text{max-width:560px;margin:auto 0 20px;font-size:24px}
+#box img{max-width:100%;max-height:80vh}
+#box p{font:400 22px 'Aref Ruqaa';margin:12px}
+#player{position:fixed;bottom:14px;left:14px;z-index:45;display:flex;gap:8px}
+#player button,.tool{font:700 14px Tajawal;background:#2a0912ee;color:var(--gold);border:1px solid var(--gold);border-radius:30px;padding:9px 15px;cursor:pointer}
+#bar{position:fixed;top:0;inset-inline:0;z-index:50;background:#14060af5;border-bottom:1px solid var(--gold);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px;font-size:13px}
+.editing{padding-top:110px}
+.editing [contenteditable]{outline:1px dashed #d4af6a88;outline-offset:3px;cursor:text}
+.tools{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.tools button{background:var(--wine);color:#fff;border:0;border-radius:8px;padding:6px 11px;cursor:pointer}
+.heart{position:fixed;bottom:-30px;z-index:0;color:var(--rose);opacity:.35;pointer-events:none;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.heart{display:none}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><canvas id="fx"></canvas>
+<div id="bar" hidden>
+ <span style="width:100%;text-align:center">وضع التجهيز: دوس على أي نص عشان تعدّله. تاليا مش هتشوف الشريط ده في النسخة النهائية.</span>
+ <label class="tool">📷 ضيف صور<input id="addPh" type="file" accept="image/*" multiple hidden></label>
+ <label class="tool">🎵 ارفع أغنية<input id="addMu" type="file" accept="audio/*" hidden></label>
+ <button class="tool" id="delMu">امسح الأغنية</button>
+ <button class="tool" id="export">⬇️ نزّل نسخة تاليا</button>
+ <span id="status" style="width:100%;text-align:center;color:var(--rose)"></span>
+</div>
+
+<div id="intro">
+ <h1 data-k="to"></h1><p data-k="sub"></p>
+ <button class="btn pulse" id="open" data-k="openBtn"></button>
+</div>
+
+<main>
+<section class="rv"><h2 data-k="galTitle"></h2><div class="grid" id="gallery"></div></section>
+<section class="rv"><h2 data-k="letterTitle"></h2><div class="paper" data-type="letter"></div></section>
+<section class="rv warm"><h2 data-k="sorryTitle"></h2><div class="paper" data-type="sorry"></div></section>
+<section class="rv"><h2 data-k="loveTitle"></h2><div class="cards" id="cards"></div></section>
+<section class="rv center" id="ny">
+ <h2 data-k="nyTitle"></h2>
+ <div id="count"></div><h2 id="arrived" data-k="arrived" hidden></h2>
+ <p class="text" data-k="nyText"></p>
+</section>
+<section class="rv center"><button class="btn pulse" id="lastBtn" data-k="lastBtn"></button>
+ <p class="text" id="lastEdit" data-k="last" hidden style="margin-top:24px"></p></section>
+</main>
+
+<div class="modal" id="final" hidden><p class="text" id="finalText"></p><button class="btn" id="closeF" style="margin-bottom:auto">ارجعي لحكايتنا</button></div>
+<div class="modal" id="box" hidden><img alt=""><p></p><button class="btn">إغلاق</button></div>
+<div id="player" hidden><button id="play">▶ شغّلي الأغنية</button><button id="stop">⏹ إيقاف</button></div>
+<audio id="audio" loop></audio>
+
+<script id="data" type="application/json">null</script>
+<script>
+const PRISTINE = '<!doctype html>\n' + document.documentElement.outerHTML;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const DEFAULT = {final:false, music:'', photos:[{},{},{},{}], t:{
+to:'إلى تاليا...', sub:'عملتلك حاجة صغيرة، بس وراها كلام ومشاعر كتير.', openBtn:'افتحي هديتك ❤️',
+galTitle:'أحلى حكاية بالنسبالي هي حكايتنا',
+letterTitle:'في كلام كتير جوايا عايز أقولهولك',
+letter:`تاليا، أنا مش عارف أبدأ منين، بس أنا عايزك تعرفي إن وجودك في حياتي بقى من أحلى الحاجات اللي حصلتلي.
+
+بقيت أحب تفاصيلك الصغيرة، كلامنا ورغينا، صوتك، ضحكتك، وحتى الحاجات العفوية اللي بتعمليها من غير ما تاخدي بالك.
+
+بحب إنك بقيتي الشخص اللي بحب أحكيله عن يومي، واللي بستنى كلامه، واللي مجرد وجوده بيخليني مبسوط.
+
+أنا مش مستني مننا نبقى مثاليين، ولا إن كل أيامنا تبقى حلوة، أنا بس عايزنا نفضل نفهم بعض ونختار بعض، حتى في الأيام اللي بتكون صعبة.
+
+مبسوط إنك في حياتي يا تاليا، ومبسوط بكل لحظة جمعتنا، ونفسي اللي جاي يكون أحلى بكتير.`,
+sorryTitle:'بس عندي طلب صغير منك...',
+sorry:`لو في يوم زعلتك، أو اتعصبت عليكي، أو قلت كلمة وجعتك من غير ما أقصد، متخليش اللحظة دي تنسيكي قد إيه إنتِ غالية عندي.
+
+أنا عارف إني مش دايمًا هكون صح، وممكن أغلط أو معرفش أوصل اللي جوايا بالطريقة الصح، بس عمري ما أحب أكون سبب في وجعك.
+
+سامحيني لما أغلط، واديني فرصة أصلح اللي بوظته، وأنا هحاول دايمًا أتعلم أفهمك وأحتويكي أكتر.
+
+مش عايز الزعل يبقى أكبر من حبنا، ولا إن لحظة عصبية تنسينا كل الحاجات الحلوة اللي بينا.
+
+أنا مش بوعدك إني مش هغلط أبدًا، بس بوعدك إني مش هستهون بزعلك، وهفضل أحاول أكون أحسن ليكي.
+
+بحبك يا تاليا، وعايز أفضل الشخص اللي قلبك يرتاح معاه ❤️`,
+loveTitle:'حاجات كتير بحبها فيكي',
+c0:'ضحكتك', m0:'لما بتضحكي، أي حاجة مضايقاني بتصغر فجأة. ضحكتك أحلى صوت ممكن يعدي على يومي.',
+c1:'صوتك', m1:'صوتك ليه طريقة غريبة في إنه يهديني. حتى لو بتقولي أي حاجة عادية، ببقى عايز أسمع أكتر.',
+c2:'طريقتك في الكلام', m2:'بحب طريقتك وإنتِ بتحكي، وحماسك، والكلمات اللي بتطلع منك إنتِ بس.',
+c3:'دلالك ورغاويكي', m3:'ارغي براحتك، أنا عمري ما هزهق. ودلعك ده بالذات ليه عندي مكانة لوحده.',
+c4:'تفاصيلك الصغيرة', m4:'الحاجات اللي بتعمليها من غير ما تاخدي بالك، أنا باخد بالي منها كلها، وبحبها.',
+c5:'إحساسي وأنا بتكلم معاكي', m5:'وأنا بكلمك بحس إني على راحتي، ومش محتاج أمثل أو أبقى حد تاني.',
+c6:'إنك إنتِ بكل حالاتك', m6:'وإنتِ فرحانة، زعلانة، تعبانة، أو مقموصة.. إنتِ هي إنتِ، وأنا بحبك كلك.',
+nyTitle:'سنة جديدة وإنتِ معايا ❤️',
+nyText:`يا رب السنة الجديدة تكون مليانة حاجات حلوة ليكي، وتحققي فيها كل اللي نفسك فيه، ونعيش سوا ذكريات تفضل معانا العمر كله.
+
+ونفسي كل سنة جديدة تيجي نكون لسه بنختار بعض، ولسه بنحب بعض أكتر من السنة اللي قبلها.`,
+arrived:'السنة الجديدة بدأت.. كل سنة وإنتِ حبيبتي ✨',
+lastBtn:'لسه في حاجة أخيرة...',
+last:`لو رجع بيا الزمن واخترت من الأول، هختارك إنتِ تاني.
+
+ولو اتخيرت بين ألف حكاية، هختار حكايتنا.
+
+ولو ليا أمنية واحدة في كل سنة جاية، فهي إنك تفضلي فيها.
+
+بحبك يا تاليا، وكل سنة وإنتِ حبيبتي ❤️`}};
+
+let S = DEFAULT, edit = true;
+const baked = JSON.parse($('#data').textContent);
+if (baked) { S = baked; edit = !S.final; }
+
+/* مسودة على جهاز مصطفى */
+const idb = () => new Promise((ok,no)=>{const r=indexedDB.open('talia-gift',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const status = m => $('#status').textContent = m;
+let timer;
+function save(){clearTimeout(timer);timer=setTimeout(async()=>{try{const d=await idb(),x=d.transaction('s','readwrite');x.objectStore('s').put(S,'draft');x.oncomplete=()=>status('اتحفظ ✓');x.onerror=x.onabort=()=>status('الحفظ التلقائي فشل، نزّل النسخة قبل ما تقفل')}catch(e){status('الحفظ التلقائي مش متاح هنا، نزّل النسخة قبل ما تقفل')}},400)}
+async function load(){try{const d=await idb();return await new Promise(ok=>{const r=d.transaction('s').objectStore('s').get('draft');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok()})}catch(e){}}
+
+function editable(el, get, set){
+  el.textContent = get();
+  if(!edit) return;
+  el.contentEditable = 'true';
+  el.oninput = ()=>{set(el.innerText.replace(/\n$/,''));save()};
+  el.onpaste = e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))};
+}
+const make = (tag, cls, parent) => {const e=document.createElement(tag);if(cls)e.className=cls;parent&&parent.append(e);return e};
+
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);const p=e.target.querySelector('[data-type]');if(p&&!edit)type(p)}),{threshold:.12});
+
+function gallery(){
+  const g=$('#gallery');g.textContent='';
+  S.photos.forEach((p,i)=>{
+    if(!edit && !p.src) return;
+    const f=make('figure','pol rv',g);
+    if(p.src){const im=make('img','',f);im.src=p.src;im.alt=p.cap||'ذكرى لينا';im.onclick=()=>{$('#box img').src=p.src;$('#box p').textContent=[p.cap,p.date].filter(Boolean).join(' · ');$('#box').hidden=false}}
+    else make('div','ph',f).textContent='صورتنا هنا';
+    const c=make('div','cap',f), d=make('div','date',f);
+    editable(c,()=>p.cap||'',v=>p.cap=v); editable(d,()=>p.date||'',v=>p.date=v);
+    if(edit){
+      if(!p.cap) c.dataset.hint='تعليق';
+      const t=make('div','tools',f);
+      const b=(label,fn)=>{const x=make('button','',t);x.textContent=label;x.onclick=()=>{fn();save();gallery()}};
+      const mv=n=>{const j=i+n;if(j>=0&&j<S.photos.length)[S.photos[i],S.photos[j]]=[S.photos[j],S.photos[i]]};
+      b('قدّم',()=>mv(-1)); b('أخّر',()=>mv(1)); b('🗑 امسح',()=>{if(confirm('تمسح الصورة؟'))S.photos.splice(i,1)});
+    }
+    io.observe(f);
+  });
+  if(!edit && !g.children.length) g.closest('section').hidden=true;
+}
+
+function type(el){
+  const text=S.t[el.dataset.type];el.textContent='';
+  const ghost=make('div','ghost',el), out=make('div','typed',el);ghost.textContent=text;
+  /* نكتب كلمة بكلمة عشان الحروف العربي تفضل متشبكة */
+  const words=text.split(/(\s+)/);
+  const step=()=>{out.textContent=words.slice(0,++i).join('');if(i<words.length)setTimeout(step,words[i-1].includes('\n')?350:75)};step();
+}
+
+function render(){
+  $$('button[data-k]').forEach(el=>el.textContent=S.t[el.dataset.k]);
+  $$('[data-k]:not(button)').forEach(el=>editable(el,()=>S.t[el.dataset.k],v=>S.t[el.dataset.k]=v));
+  $$('[data-type]').forEach(el=>{if(edit)editable(el,()=>S.t[el.dataset.type],v=>S.t[el.dataset.type]=v);else{el.textContent=S.t[el.dataset.type];el.style.visibility=''}});
+  const cs=$('#cards');cs.textContent='';
+  for(let i=0;i<7;i++){
+    const c=make('div','card',cs);c.tabIndex=0;c.setAttribute('role','button');
+    editable(make('b','',c),()=>S.t['c'+i],v=>S.t['c'+i]=v);
+    editable(make('i','',make('span','',c)),()=>S.t['m'+i],v=>S.t['m'+i]=v);
+    c.onclick=()=>{c.classList.toggle('open')};
+    c.onkeydown=e=>{if(!edit&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click()}};
+  }
+  gallery(); music();
+  $$('section').forEach(s=>io.observe(s));
+}
+
+function music(){
+  const a=$('#audio');a.pause();
+  if(S.music)a.src=S.music;else a.removeAttribute('src');
+  $('#player').hidden=!S.music; $('#play').textContent='▶ شغّلي الأغنية';
+}
+$('#play').onclick=()=>{const a=$('#audio');a.paused?a.play().catch(()=>alert('الملف ده مش بيشتغل، جربي ملف MP3')):a.pause()};
+$('#audio').onplay=()=>$('#play').textContent='⏸ إيقاف مؤقت';
+$('#audio').onpause=()=>$('#play').textContent='▶ شغّلي الأغنية';
+$('#stop').onclick=()=>{const a=$('#audio');a.pause();a.currentTime=0};
+
+$('#open').onclick=e=>{$('#intro').classList.add('gone');document.body.classList.remove('locked');scrollTo(0,0);burst(innerWidth/2,innerHeight/2)};
+$('#lastBtn').onclick=()=>{$('#finalText').textContent=S.t.last;$('#final').hidden=false;show=Date.now()+9000};
+$('#closeF').onclick=()=>$('#final').hidden=true;
+$('#box').onclick=()=>$('#box').hidden=true;
+
+/* أدوات التجهيز: الصور بتتحفظ زي ما هي من غير أي ضغط أو تعديل */
+const read=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+$('#addPh').onchange=async e=>{
+  S.photos=S.photos.filter(p=>p.src||p.cap||p.date);
+  for(const f of e.target.files){
+    const src=await read(f);
+    const ok=await new Promise(r=>{const i=new Image();i.onload=()=>r(true);i.onerror=()=>r(false);i.src=src});
+    if(ok)S.photos.push({src});else alert('المتصفح مش قادر يعرض: '+f.name+' (حوّلها JPG)');
+  }
+  e.target.value='';gallery();save();
+};
+$('#addMu').onchange=async e=>{const f=e.target.files[0];if(!f)return;S.music=await read(f);e.target.value='';music();save()};
+$('#delMu').onclick=()=>{S.music='';music();save()};
+$('#export').onclick=()=>{
+  const out={...S,final:true,photos:S.photos.filter(p=>p.src)};
+  if(!out.photos.length && !confirm('مفيش صور لسه. تنزّل كده؟'))return;
+  const json=JSON.stringify(out).replace(/</g,'\\u003c');
+  const html=PRISTINE.replace(/(<script id="data" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+  const url=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  const a=make('a','',document.body);a.href=url;a.download='index.html';a.click();a.remove();
+  status('نزلت نسخة تاليا ✓ ('+(html.length/1048576).toFixed(1)+' MB)');
+};
+
+/* العد التنازلي: لبداية 2027 */
+const target=new Date(2027,0,1).getTime();
+let show=0;
+function tick(){
+  const d=target-Date.now();
+  if(d<=0){$('#count').hidden=true;$('#arrived').hidden=false;return}
+  const v=[[d/864e5,'يوم'],[d/36e5%24,'ساعة'],[d/6e4%60,'دقيقة'],[d/1e3%60,'ثانية']];
+  $('#count').innerHTML=v.map(([n,l])=>`<div><b>${Math.floor(n)}</b>${l}</div>`).join('');
+}
+setInterval(tick,1000);tick();
+
+/* النجوم والقلوب والألعاب النارية */
+const sky=$('#sky'),fx=$('#fx'),s=sky.getContext('2d'),f=fx.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let stars=[],sparks=[];
+function size(){sky.width=fx.width=innerWidth;sky.height=fx.height=innerHeight;stars=Array.from({length:90},()=>[Math.random()*innerWidth,Math.random()*innerHeight,Math.random()*1.4+.3,Math.random()*6])}
+addEventListener('resize',size);size();
+function burst(x,y){if(calm)return;const c=['#d4af6a','#f5d98f','#e8a5b0'][Math.random()*3|0];for(let i=0;i<60;i++){const a=Math.random()*6.28,v=Math.random()*4+1;sparks.push([x,y,Math.cos(a)*v,Math.sin(a)*v,1,c])}}
+let lastB=0;
+function loop(t){
+  s.clearRect(0,0,sky.width,sky.height);
+  stars.forEach(([x,y,r,p])=>{s.globalAlpha=calm?.5:.35+.35*Math.sin(t/900+p);s.fillStyle='#f5d98f';s.beginPath();s.arc(x,y,r,0,7);s.fill()});
+  const b=$('#ny').getBoundingClientRect(), nyOn=!edit&&$('#intro').classList.contains('gone')&&b.top<innerHeight*.6&&b.bottom>innerHeight*.4;
+  if((nyOn||Date.now()<show)&&t-lastB>900){lastB=t;burst(Math.random()*innerWidth,Math.random()*innerHeight*.5+40)}
+  f.clearRect(0,0,fx.width,fx.height);
+  sparks=sparks.filter(p=>p[4]>0);
+  sparks.forEach(p=>{p[0]+=p[2];p[1]+=p[3];p[3]+=.04;p[4]-=.012;f.globalAlpha=Math.max(p[4],0);f.fillStyle=p[5];f.beginPath();f.arc(p[0],p[1],2,0,7);f.fill()});
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+setInterval(()=>{if(calm||document.hidden)return;const h=make('div','heart',document.body);h.textContent='♥';h.style.right=Math.random()*95+'%';h.style.fontSize=10+Math.random()*14+'px';h.style.animationDuration=9+Math.random()*7+'s';setTimeout(()=>h.remove(),16000)},1400);
+
+(async()=>{
+  if(edit){const d=await load();if(d)S={...DEFAULT,...d,final:false,t:{...DEFAULT.t,...d.t}};$('#bar').hidden=false;document.body.classList.add('editing')}
+  render();
+  if(edit){$('#intro').style.paddingTop='130px';$('#lastEdit').hidden=false}
+  document.body.classList.add('locked');
+})();
+</script>
+</body>
+</html>
